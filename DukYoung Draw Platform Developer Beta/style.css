@@ -1,0 +1,186 @@
+:root {
+    /* Apple Liquid Glass / Off-white theme */
+    --bg-color: #fbfbfd;
+    --text-primary: #1d1d1f;
+    --text-secondary: #86868b;
+    --card-bg: rgba(255, 255, 255, 0.4);
+    --card-border: rgba(255, 255, 255, 0.5);
+    /* Apple style glass uses heavy blur and slight saturation boost */
+    --glass-blur: saturate(180%) blur(30px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Soft mesh gradient background to feel like deep glass */
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(0,0%,95%,1) 0, transparent 50%), 
+        radial-gradient(at 100% 100%, hsla(0,0%,94%,1) 0, transparent 50%);
+}
+
+/* Main Container */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    margin-top: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.hero .subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* Grid Layout for Cards */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    justify-content: center;
+}
+
+@media (min-width: 1024px) {
+    .grid-container {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .card {
+        width: calc(33.333% - 20px);
+    }
+    .card:nth-child(4), .card:nth-child(5) {
+        width: calc(40% - 20px); 
+    }
+    .grid-container {
+        justify-content: center;
+    }
+}
+
+/* Liquid Glass Card Style */
+.card {
+    position: relative;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: 28px; /* Softer, rounder corners */
+    padding: 50px 30px;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 
+        0 4px 24px rgba(0, 0, 0, 0.04), /* Soft ambient shadow */
+        inset 0 0 0 1px rgba(255, 255, 255, 0.4); /* Inner rim highlight */
+}
+
+/* Hover interaction - Apple style smooth scaling and deeper shadow */
+.card:hover {
+    transform: scale(1.02) translateY(-5px);
+    box-shadow: 
+        0 15px 40px rgba(0, 0, 0, 0.08),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+/* Glass shine effect based on mouse movement */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Bright white glare that tracks the mouse */
+    background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.5), transparent 40%);
+    opacity: 0;
+    transition: opacity 0.5s;
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+/* Typography Inside Cards */
+.card h2 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+    position: relative;
+    z-index: 2;
+    transition: color 0.3s;
+}
+
+.card p {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    position: relative;
+    z-index: 2;
+}
+
+/* Remove colored glows in favor of pristine glass */
+.card-glow {
+    display: none;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    padding-top: 40px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+    .grid-container {
+        display: flex;
+        flex-direction: column;
+    }
+    .card {
+        width: 100%;
+    }
+}
